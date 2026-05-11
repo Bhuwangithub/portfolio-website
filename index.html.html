@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bhuwan Giripunje — Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --white: #ffffff;
+      --off-white: #f5f5f7;
+      --light-gray: #d2d2d7;
+      --mid-gray: #86868b;
+      --dark-gray: #1d1d1f;
+      --black: #000000;
+      --blue: #0071e3;
+      --blue-hover: #0077ed;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--white);
+      color: var(--dark-gray);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: saturate(180%) blur(24px);
+      -webkit-backdrop-filter: saturate(180%) blur(24px);
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6%;
+    }
+
+    .nav-logo {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--black);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--dark-gray);
+      text-decoration: none;
+      opacity: 0.55;
+      transition: opacity 0.2s;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links a:hover { opacity: 1; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      background: var(--white);
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--mid-gray);
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s ease forwards;
+    }
+
+    .hero-name {
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(56px, 9vw, 120px);
+      font-weight: 700;
+      letter-spacing: -4px;
+      line-height: 0.95;
+      color: var(--black);
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.35s ease forwards;
+    }
+
+    .hero-name span { font-weight: 700; }
+
+    .hero-title {
+      font-size: clamp(16px, 2vw, 20px);
+      font-weight: 400;
+      color: var(--mid-gray);
+      margin-bottom: 44px;
+      letter-spacing: 0.01em;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.5s ease forwards;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.65s ease forwards;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 12px 26px;
+      border-radius: 980px;
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .btn-primary:hover { background: var(--blue-hover); transform: scale(1.02); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--blue);
+      border: 1.5px solid var(--blue);
+    }
+
+    .btn-outline:hover { background: rgba(0,113,227,0.06); transform: scale(1.02); }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      opacity: 0;
+      animation: fadeIn 1s 1.4s ease forwards;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, var(--mid-gray), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    .scroll-label {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mid-gray);
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 100px 5%;
+    }
+
+    .section-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mid-gray);
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: clamp(32px, 4.5vw, 52px);
+      font-weight: 300;
+      letter-spacing: -1.5px;
+      color: var(--black);
+      line-height: 1.08;
+      margin-bottom: 56px;
+    }
+
+    .section-title strong { font-weight: 700; }
+
+    /* ── ABOUT ── */
+    .about { background: var(--off-white); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-text p {
+      font-size: 17px;
+      line-height: 1.75;
+      color: #3d3d3f;
+      margin-bottom: 20px;
+      font-weight: 400;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .stat-box {
+      background: var(--white);
+      border-radius: 18px;
+      padding: 28px 24px;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .stat-number {
+      font-size: 42px;
+      font-weight: 300;
+      letter-spacing: -2px;
+      color: var(--black);
+      line-height: 1;
+    }
+
+    .stat-number span { font-weight: 600; color: var(--blue); }
+    .stat-label { font-size: 13px; color: var(--mid-gray); margin-top: 6px; font-weight: 400; }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .skill-category {
+      background: var(--off-white);
+      border-radius: 20px;
+      padding: 28px 24px;
+      border: 1px solid rgba(0,0,0,0.04);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .skill-category:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+    }
+
+    .skill-cat-icon {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .skill-cat-title {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--mid-gray);
+      margin-bottom: 14px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .skill-tag {
+      background: var(--white);
+      border: 1px solid var(--light-gray);
+      padding: 5px 12px;
+      border-radius: 980px;
+      font-size: 13px;
+      color: var(--dark-gray);
+      font-weight: 400;
+    }
+
+    /* ── PROJECTS ── */
+    .projects { background: var(--off-white); }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 20px;
+    }
+
+    .project-card {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 40px;
+      border: 1px solid rgba(0,0,0,0.06);
+      transition: transform 0.25s, box-shadow 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), #34aadc);
+      border-radius: 3px 3px 0 0;
+      transform: scaleX(0);
+      transition: transform 0.3s;
+      transform-origin: left;
+    }
+
+    .project-card:hover::before { transform: scaleX(1); }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 32px 80px rgba(0,0,0,0.1);
+    }
+
+    .project-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #e8f0fe, #c5d8f8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
+
+    .project-title {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.4px;
+      color: var(--black);
+      margin-bottom: 12px;
+    }
+
+    .project-desc {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #58585c;
+      font-weight: 400;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 20px;
+    }
+
+    .project-tag {
+      background: var(--off-white);
+      padding: 4px 11px;
+      border-radius: 980px;
+      font-size: 12px;
+      color: var(--mid-gray);
+      font-weight: 500;
+    }
+
+    /* ── EDUCATION ── */
+    .education-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .edu-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 24px;
+      align-items: start;
+      padding: 32px 36px;
+      background: var(--off-white);
+      border-radius: 20px;
+      border: 1px solid rgba(0,0,0,0.04);
+      transition: transform 0.2s;
+    }
+
+    .edu-item:hover { transform: translateX(6px); }
+
+    .edu-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--blue);
+      margin-top: 7px;
+      flex-shrink: 0;
+    }
+
+    .edu-degree {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--black);
+      letter-spacing: -0.3px;
+      margin-bottom: 4px;
+    }
+
+    .edu-school {
+      font-size: 15px;
+      color: var(--mid-gray);
+      font-weight: 300;
+      margin-bottom: 6px;
+    }
+
+    .edu-meta {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .edu-badge {
+      background: var(--white);
+      border: 1px solid var(--light-gray);
+      padding: 3px 10px;
+      border-radius: 980px;
+      font-size: 12px;
+      color: var(--dark-gray);
+      font-weight: 500;
+    }
+
+    /* ── INTERNSHIP ── */
+    .intern-card {
+      background: var(--off-white);
+      border-radius: 24px;
+      padding: 44px;
+      border: 1px solid rgba(0,0,0,0.04);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .intern-org {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+
+    .intern-role {
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: -0.5px;
+      color: var(--black);
+      margin-bottom: 16px;
+    }
+
+    .intern-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .intern-points li {
+      font-size: 15px;
+      color: #3d3d3f;
+      font-weight: 400;
+      padding-left: 18px;
+      position: relative;
+      line-height: 1.6;
+    }
+
+    .intern-points li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--light-gray);
+    }
+
+    .intern-duration {
+      background: var(--white);
+      border: 1px solid var(--light-gray);
+      border-radius: 14px;
+      padding: 20px 24px;
+      text-align: center;
+      white-space: nowrap;
+      height: fit-content;
+    }
+
+    .intern-dur-num {
+      font-size: 32px;
+      font-weight: 300;
+      letter-spacing: -1px;
+      color: var(--black);
+      line-height: 1;
+    }
+
+    .intern-dur-label {
+      font-size: 12px;
+      color: var(--mid-gray);
+      margin-top: 4px;
+    }
+
+    /* ── CERTIFICATIONS ── */
+    .certs { background: var(--off-white); }
+
+    .certs-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .cert-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--white);
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 14px;
+      padding: 16px 22px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .cert-pill:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+    }
+
+    .cert-icon { font-size: 20px; }
+
+    .cert-name {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--dark-gray);
+    }
+
+    .cert-date {
+      font-size: 12px;
+      color: var(--mid-gray);
+      margin-top: 2px;
+    }
+
+    /* ── CONTACT ── */
+    .contact {
+      background: var(--black);
+      color: var(--white);
+      text-align: center;
+    }
+
+    .contact .section-label { color: rgba(255,255,255,0.4); }
+
+    .contact .section-title { color: var(--white); margin-bottom: 20px; }
+
+    .contact-subtitle {
+      font-size: 18px;
+      color: rgba(255,255,255,0.45);
+      font-weight: 400;
+      margin-bottom: 48px;
+      letter-spacing: -0.2px;
+    }
+
+    .contact-links {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 60px;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 980px;
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .contact-link.primary {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .contact-link.primary:hover { background: var(--blue-hover); transform: scale(1.03); }
+
+    .contact-link.ghost {
+      border: 1.5px solid rgba(255,255,255,0.2);
+      color: #fff;
+    }
+
+    .contact-link.ghost:hover { border-color: rgba(255,255,255,0.5); transform: scale(1.03); }
+
+    footer {
+      background: var(--black);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 24px 5%;
+      text-align: center;
+      font-size: 12px;
+      color: rgba(255,255,255,0.3);
+    }
+
+    /* ── FLOATING DOODLES ── */
+    .doodle {
+      position: absolute;
+      pointer-events: none;
+      user-select: none;
+      opacity: 0;
+      animation: doodleFadeIn 1.2s ease forwards;
+    }
+
+    @keyframes doodleFadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes floatA {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50%       { transform: translateY(-14px) rotate(3deg); }
+    }
+    @keyframes floatB {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50%       { transform: translateY(-10px) rotate(-4deg); }
+    }
+    @keyframes floatC {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50%       { transform: translateY(-18px) rotate(6deg); }
+    }
+    @keyframes floatD {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50%       { transform: translateY(-8px) rotate(-3deg); }
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0; }
+    }
+    @keyframes typeCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    @keyframes scanline {
+      0%   { transform: translateY(-100%); }
+      100% { transform: translateY(400%); }
+    }
+
+    .section-doodles {
+      position: relative;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(1); }
+      50%       { opacity: 1;   transform: scaleY(1.2); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .intern-card { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      section { padding: 72px 6%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#">Bhuwan Giripunje</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" style="position:relative;">
+  <!-- HERO -->
+  <section class="hero" style="position:relative; overflow:hidden;">
+
+    <!-- Doodle: Terminal window - top left -->
+    <div class="doodle" style="top:12%;left:3%;animation-delay:0.8s;">
+      <svg width="130" height="90" viewBox="0 0 130 90" fill="none" xmlns="http://www.w3.org/2000/svg" style="animation:floatA 5s ease-in-out infinite; filter:drop-shadow(0 4px 16px rgba(0,0,0,0.08));">
+        <rect width="130" height="90" rx="10" fill="#1d1d1f"/>
+        <rect width="130" height="20" rx="10" fill="#2d2d2f"/>
+        <rect y="10" width="130" height="10" fill="#2d2d2f"/>
+        <circle cx="16" cy="10" r="4" fill="#ff5f57"/>
+        <circle cx="30" cy="10" r="4" fill="#ffbd2e"/>
+        <circle cx="44" cy="10" r="4" fill="#28c840"/>
+        <text x="12" y="38" font-family="monospace" font-size="9" fill="#28c840">$ git commit -m</text>
+        <text x="12" y="52" font-family="monospace" font-size="9" fill="#28c840">"init: portfolio"</text>
+        <text x="12" y="66" font-family="monospace" font-size="9" fill="#86868b">→ 1 file changed</text>
+        <rect x="12" y="71" width="6" height="10" rx="1" fill="#28c840" style="animation:blink 1s step-end infinite;"/>
+      </svg>
+    </div>
+
+    <!-- Doodle: Game controller - top right -->
+    <div class="doodle" style="top:10%;right:4%;animation-delay:1.1s;">
+      <svg width="110" height="80" viewBox="0 0 110 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="animation:floatB 6s ease-in-out infinite;">
+        <rect x="10" y="20" width="90" height="44" rx="22" fill="#f0f0f2" stroke="#d2d2d7" stroke-width="1.5"/>
+        <!-- Left stick -->
+        <circle cx="32" cy="42" r="10" fill="#d2d2d7"/>
+        <circle cx="32" cy="42" r="5" fill="#86868b"/>
+        <!-- Right buttons -->
+        <circle cx="78" cy="35" r="5" fill="#ff5f57" opacity="0.8"/>
+        <circle cx="88" cy="45" r="5" fill="#28c840" opacity="0.8"/>
+        <circle cx="68" cy="45" r="5" fill="#0071e3" opacity="0.8"/>
+        <circle cx="78" cy="55" r="5" fill="#ffbd2e" opacity="0.8"/>
+        <!-- D-pad -->
+        <rect x="46" y="36" width="7" height="18" rx="2" fill="#86868b"/>
+        <rect x="41" y="41" width="17" height="7" rx="2" fill="#86868b"/>
+        <!-- Triggers -->
+        <rect x="18" y="14" width="22" height="8" rx="4" fill="#d2d2d7" stroke="#c8c8cc" stroke-width="1"/>
+        <rect x="70" y="14" width="22" height="8" rx="4" fill="#d2d2d7" stroke="#c8c8cc" stroke-width="1"/>
+        <!-- Logo button -->
+        <circle cx="55" cy="42" r="5" fill="#0071e3" opacity="0.6"/>
+      </svg>
+    </div>
+
+    <!-- Doodle: Code bracket - bottom left -->
+    <div class="doodle" style="bottom:15%;left:5%;animation-delay:1.4s;">
+      <svg width="90" height="70" viewBox="0 0 90 70" fill="none" xmlns="http://www.w3.org/2000/svg" style="animation:floatC 7s ease-in-out infinite;">
+        <text x="0" y="30" font-family="monospace" font-size="32" font-weight="bold" fill="#0071e3" opacity="0.12">{</text>
+        <text x="8" y="48" font-family="monospace" font-size="10" fill="#86868b">code();</text>
+        <text x="0" y="66" font-family="monospace" font-size="32" font-weight="bold" fill="#0071e3" opacity="0.12">}</text>
+      </svg>
+    </div>
+
+    <!-- Doodle: Pixel character - bottom right -->
+    <div class="doodle" style="bottom:18%;right:5%;animation-delay:1.0s;">
+      <svg width="60" height="80" viewBox="0 0 60 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="animation:floatD 4.5s ease-in-out infinite;">
+        <!-- pixel dude head -->
+        <rect x="15" y="4" width="30" height="28" rx="4" fill="#FFD580"/>
+        <!-- eyes -->
+        <rect x="21" y="13" width="6" height="6" rx="1" fill="#1d1d1f"/>
+        <rect x="33" y="13" width="6" height="6" rx="1" fill="#1d1d1f"/>
+        <!-- smile -->
+        <rect x="22" y="24" width="4" height="3" rx="1" fill="#FF8C69"/>
+        <rect x="34" y="24" width="4" height="3" rx="1" fill="#FF8C69"/>
+        <rect x="26" y="27" width="8" height="3" rx="1" fill="#FF8C69"/>
+        <!-- body -->
+        <rect x="18" y="34" width="24" height="22" rx="4" fill="#0071e3"/>
+        <!-- laptop on lap -->
+        <rect x="10" y="48" width="40" height="22" rx="3" fill="#1d1d1f"/>
+        <rect x="13" y="51" width="34" height="15" rx="2" fill="#28c840" opacity="0.8"/>
+        <rect x="8" y="69" width="44" height="3" rx="2" fill="#3d3d3f"/>
+        <!-- arms -->
+        <rect x="6" y="35" width="10" height="18" rx="5" fill="#0071e3"/>
+        <rect x="44" y="35" width="10" height="18" rx="5" fill="#0071e3"/>
+        <!-- legs -->
+        <rect x="18" y="56" width="10" height="18" rx="5" fill="#1d1d1f"/>
+        <rect x="32" y="56" width="10" height="18" rx="5" fill="#1d1d1f"/>
+      </svg>
+    </div>
+
+    <!-- Doodle: WiFi/signal icon - far right middle -->
+    <div class="doodle" style="top:50%;right:1.5%;animation-delay:1.6s; transform:translateY(-50%);">
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="animation:floatB 5.5s ease-in-out infinite;">
+        <path d="M8 20 Q24 6 40 20" stroke="#0071e3" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.3"/>
+        <path d="M13 27 Q24 16 35 27" stroke="#0071e3" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.5"/>
+        <path d="M18 34 Q24 26 30 34" stroke="#0071e3" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.7"/>
+        <circle cx="24" cy="40" r="3" fill="#0071e3"/>
+      </svg>
+    </div>
+
+    <!-- Doodle: Stars / sparkles - scattered -->
+    <div class="doodle" style="top:22%;left:22%;animation-delay:1.8s;">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" style="animation:floatA 3.5s ease-in-out infinite;">
+        <path d="M10 2L11.8 8.2L18 10L11.8 11.8L10 18L8.2 11.8L2 10L8.2 8.2Z" fill="#0071e3" opacity="0.18"/>
+      </svg>
+    </div>
+    <div class="doodle" style="top:70%;left:28%;animation-delay:2.2s;">
+      <svg width="14" height="14" viewBox="0 0 20 20" fill="none" style="animation:floatC 4s ease-in-out infinite;">
+        <path d="M10 2L11.8 8.2L18 10L11.8 11.8L10 18L8.2 11.8L2 10L8.2 8.2Z" fill="#86868b" opacity="0.2"/>
+      </svg>
+    </div>
+    <div class="doodle" style="top:35%;right:20%;animation-delay:2s;">
+      <svg width="16" height="16" viewBox="0 0 20 20" fill="none" style="animation:floatB 5s ease-in-out infinite;">
+        <path d="M10 2L11.8 8.2L18 10L11.8 11.8L10 18L8.2 11.8L2 10L8.2 8.2Z" fill="#0071e3" opacity="0.13"/>
+      </svg>
+    </div>
+
+    <p class="hero-eyebrow">Software Developer &amp; CSE Student</p>
+    <h1 class="hero-name"><span>Bhuwan</span><br><span>Giripunje</span></h1>
+    <p class="hero-title">Building thoughtful software &amp; web experiences<br>based in Nagpur, India.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#projects">View Projects</a>
+      <a class="btn btn-outline" href="#contact">Get in Touch</a>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span class="scroll-label">Scroll</span>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about" style="position:relative; overflow:hidden;">
+    <!-- floating keyboard doodle -->
+    <div class="doodle" style="bottom:24px;right:2%;animation-delay:0.6s;">
+      <svg width="120" height="52" viewBox="0 0 120 52" fill="none" style="animation:floatD 6s ease-in-out infinite;">
+        <rect width="120" height="52" rx="8" fill="#e8e8ed" stroke="#d2d2d7" stroke-width="1"/>
+        <!-- row 1 -->
+        <rect x="6" y="7" width="10" height="9" rx="2" fill="white" stroke="#c8c8cc" stroke-width="0.8"/>
+        <rect x="19" y="7" width="10" height="9" rx="2" fill="white" stroke="#c8c8cc" stroke-width="0.8"/>
+        <rect x="32" y="7" width="10" height="9" rx="2" fill="white" stroke="#c8c8cc" stroke-width="0.8"/>
+        <rect x="45" y="7" width="10" height="9" rx="2" fill="white" stroke="#c8c8cc" stroke-width="0.8"/>
+        <rect x="58" y="7" width="10" height="9" rx="2" fill="white" stroke="#c8c8cc" stroke-width="0.8"/>
+        <rect x="71" y="7" width="10" height="9" rx="2" fill="white" stroke="#c8c8cc" stroke-width="0.8"/>
+        <rect x="84" y="7" width="10" height="9" rx="2" fill="white" stroke="#c8c8cc" stroke-width="0.8"/>
+        <rect x="97" y="7" width="17" height="9" rx="2" fill="white" stroke="#c8c8cc" stroke-width="0.8"/>
+        <!-- row 2 -->
+        <rect x="6" y="19" width="14" height="9" rx="2" fill="white" stroke="#c8c8cc" stroke-width="0.8"/>
+        <rect x="23" y="19" width="10" height="9" rx="2" fill="white" stroke="#c8c8cc" stroke-width="0.8"/>
+        <rect x="36" y="19" width="10" height="9" rx="2" fill="white" stroke="#c8c8cc" stroke-width="0.8"/>
+        <rect x="49" y="19" width="10" height="9" rx="2" fill="white" stroke="#c8c8cc" stroke-width="0.8"/>
+        <rect x="62" y="19" width="10" height="9" rx="2" fill="#0071e3" stroke="#0071e3" stroke-width="0.8" opacity="0.4"/>
+        <rect x="75" y="19" width="10" height="9" rx="2" fill="white" stroke="#c8c8cc" stroke-width="0.8"/>
+        <rect x="88" y="19" width="10" height="9" rx="2" fill="white" stroke="#c8c8cc" stroke-width="0.8"/>
+        <!-- row 3 - spacebar -->
+        <rect x="6" y="31" width="18" height="9" rx="2" fill="white" stroke="#c8c8cc" stroke-width="0.8"/>
+        <rect x="27" y="31" width="66" height="9" rx="2" fill="white" stroke="#c8c8cc" stroke-width="0.8"/>
+        <rect x="96" y="31" width="18" height="9" rx="2" fill="white" stroke="#c8c8cc" stroke-width="0.8"/>
+        <!-- cursor blink on highlighted key -->
+        <text x="64" y="27" font-family="monospace" font-size="6" fill="white" opacity="0.9">⌘</text>
+      </svg>
+    </div>
+    <div class="section-inner">
+      <p class="section-label reveal">About</p>
+      <h2 class="section-title reveal">Curious by nature.<br><strong>Driven by code.</strong></h2>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>I'm a Computer Science Engineering student at GH Raisoni College of Engineering, Nagpur — passionate about coding, emerging technologies, and building software that solves real problems.</p>
+          <p>When I'm not writing code, you'll find me gaming, exploring new gadgets, or diving into the latest trends in tech. I'm always looking to learn, improve, and build something meaningful.</p>
+        </div>
+        <div class="about-stats reveal">
+          <div class="stat-box">
+            <div class="stat-number">8.<span>16</span></div>
+            <div class="stat-label">CGPA at GH Raisoni</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number"><span>2</span>+</div>
+            <div class="stat-label">Projects Completed</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number"><span>4</span></div>
+            <div class="stat-label">Months of Internship</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number"><span>2</span></div>
+            <div class="stat-label">Certifications Earned</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-inner">
+      <p class="section-label reveal">Skills</p>
+      <h2 class="section-title reveal">My <strong>technical toolkit.</strong></h2>
+      <div class="skills-grid">
+        <div class="skill-category reveal">
+          <div class="skill-cat-icon">💻</div>
+          <div class="skill-cat-title">Programming</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Java</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">SQL</span>
+            <span class="skill-tag">Python</span>
+          </div>
+        </div>
+        <div class="skill-category reveal">
+          <div class="skill-cat-icon">🌐</div>
+          <div class="skill-cat-title">Web Development</div>
+          <div class="skill-tags">
+            <span class="skill-tag">HTML</span>
+            <span class="skill-tag">JSP</span>
+            <span class="skill-tag">Servlets</span>
+            <span class="skill-tag">Spring Boot</span>
+            <span class="skill-tag">Hibernate</span>
+            <span class="skill-tag">JDBC</span>
+          </div>
+        </div>
+        <div class="skill-category reveal">
+          <div class="skill-cat-icon">🗄️</div>
+          <div class="skill-cat-title">Database &amp; Tools</div>
+          <div class="skill-tags">
+            <span class="skill-tag">MySQL</span>
+            <span class="skill-tag">Git</span>
+            <span class="skill-tag">GitHub</span>
+          </div>
+        </div>
+        <div class="skill-category reveal">
+          <div class="skill-cat-icon">⚙️</div>
+          <div class="skill-cat-title">Frameworks</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Spring Framework</span>
+            <span class="skill-tag">OpenCV</span>
+            <span class="skill-tag">NumPy</span>
+            <span class="skill-tag">Arduino</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOODLE STRIP between skills & projects -->
+  <div style="position:relative; height:80px; overflow:hidden; background:var(--white);">
+    <!-- floating binary -->
+    <div class="doodle" style="top:10px;left:8%;animation-delay:0.3s;">
+      <svg width="120" height="50" viewBox="0 0 120 50" fill="none" style="animation:floatA 6s ease-in-out infinite;">
+        <text font-family="monospace" font-size="11" fill="#d2d2d7">
+          <tspan x="0" dy="0">01001000 01101001</tspan>
+          <tspan x="0" dy="15">10110100 01001100</tspan>
+          <tspan x="0" dy="15">01100011 11001000</tspan>
+        </text>
+      </svg>
+    </div>
+    <!-- floating bug icon -->
+    <div class="doodle" style="top:8px;left:40%;animation-delay:0.5s;">
+      <svg width="44" height="44" viewBox="0 0 44 44" fill="none" style="animation:floatC 5s ease-in-out infinite;">
+        <!-- bug body -->
+        <ellipse cx="22" cy="26" rx="10" ry="12" fill="#ffbd2e" opacity="0.7"/>
+        <!-- head -->
+        <circle cx="22" cy="14" r="7" fill="#ffbd2e" opacity="0.7"/>
+        <!-- eyes -->
+        <circle cx="19" cy="13" r="2" fill="#1d1d1f"/>
+        <circle cx="25" cy="13" r="2" fill="#1d1d1f"/>
+        <!-- antennae -->
+        <line x1="19" y1="8" x2="14" y2="2" stroke="#86868b" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="25" y1="8" x2="30" y2="2" stroke="#86868b" stroke-width="1.5" stroke-linecap="round"/>
+        <!-- legs -->
+        <line x1="12" y1="22" x2="4" y2="18" stroke="#86868b" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="12" y1="27" x2="4" y2="27" stroke="#86868b" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="12" y1="32" x2="4" y2="36" stroke="#86868b" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="32" y1="22" x2="40" y2="18" stroke="#86868b" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="32" y1="27" x2="40" y2="27" stroke="#86868b" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="32" y1="32" x2="40" y2="36" stroke="#86868b" stroke-width="1.5" stroke-linecap="round"/>
+        <!-- stripe -->
+        <line x1="12" y1="24" x2="32" y2="24" stroke="#1d1d1f" stroke-width="1" opacity="0.2"/>
+        <line x1="12" y1="30" x2="32" y2="30" stroke="#1d1d1f" stroke-width="1" opacity="0.2"/>
+      </svg>
+    </div>
+    <!-- floating git branch -->
+    <div class="doodle" style="top:6px;right:10%;animation-delay:0.7s;">
+      <svg width="100" height="60" viewBox="0 0 100 60" fill="none" style="animation:floatB 7s ease-in-out infinite;">
+        <circle cx="20" cy="15" r="6" fill="none" stroke="#0071e3" stroke-width="2" opacity="0.4"/>
+        <circle cx="20" cy="50" r="6" fill="none" stroke="#0071e3" stroke-width="2" opacity="0.4"/>
+        <circle cx="70" cy="30" r="6" fill="#0071e3" opacity="0.3"/>
+        <line x1="20" y1="21" x2="20" y2="44" stroke="#0071e3" stroke-width="2" opacity="0.3"/>
+        <path d="M20 21 Q20 30 70 30" stroke="#0071e3" stroke-width="2" fill="none" opacity="0.3" stroke-dasharray="4 3"/>
+        <text x="78" y="34" font-family="monospace" font-size="9" fill="#86868b">main</text>
+        <text x="28" y="18" font-family="monospace" font-size="9" fill="#86868b">dev</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <section class="projects" id="projects">
+    <div class="section-inner">
+      <p class="section-label reveal">Projects</p>
+      <h2 class="section-title reveal">Things I've <strong>built.</strong></h2>
+      <div class="projects-grid">
+        <div class="project-card reveal">
+          <div class="project-icon">🎥</div>
+          <div class="project-title">Motion Detection System</div>
+          <p class="project-desc">A real-time motion detection system using Python and OpenCV. Detects movement by comparing consecutive video frames from a webcam, highlights moving objects using contour detection and bounding boxes, and automatically captures images on motion detection.</p>
+          <div class="project-tags">
+            <span class="project-tag">Python</span>
+            <span class="project-tag">OpenCV</span>
+            <span class="project-tag">NumPy</span>
+            <span class="project-tag">Computer Vision</span>
+            <span class="project-tag">Git</span>
+          </div>
+        </div>
+        <div class="project-card reveal">
+          <div class="project-icon">🔐</div>
+          <div class="project-title">Fingerprint Attendance System</div>
+          <p class="project-desc">A biometric attendance system built with Arduino Uno and a fingerprint sensor. Authenticates users via fingerprint, marks attendance records, and exports data to Excel through USB serial communication — eliminating manual roll-call entirely.</p>
+          <div class="project-tags">
+            <span class="project-tag">Arduino</span>
+            <span class="project-tag">Biometrics</span>
+            <span class="project-tag">Serial Comm</span>
+            <span class="project-tag">Excel Export</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" style="position:relative; overflow:hidden;">
+    <!-- Floating graduation cap doodle -->
+    <div class="doodle" style="top:40px;right:3%;animation-delay:0.4s;">
+      <svg width="90" height="80" viewBox="0 0 90 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="animation:floatB 6s ease-in-out infinite;">
+        <!-- board -->
+        <polygon points="45,10 85,28 45,46 5,28" fill="#d2d2d7" opacity="0.7"/>
+        <polygon points="45,10 85,28 45,46 5,28" fill="none" stroke="#86868b" stroke-width="1.5"/>
+        <!-- stem -->
+        <line x1="85" y1="28" x2="85" y2="55" stroke="#86868b" stroke-width="2" stroke-linecap="round"/>
+        <!-- tassel ball -->
+        <circle cx="85" cy="60" r="5" fill="#0071e3" opacity="0.5"/>
+        <!-- cap top -->
+        <rect x="30" y="6" width="30" height="8" rx="2" fill="#1d1d1f" opacity="0.15"/>
+      </svg>
+    </div>
+    <!-- Floating book doodle -->
+    <div class="doodle" style="bottom:30px;left:2%;animation-delay:0.9s;">
+      <svg width="70" height="60" viewBox="0 0 70 60" fill="none" style="animation:floatA 5.5s ease-in-out infinite;">
+        <rect x="5" y="8" width="28" height="44" rx="3" fill="#0071e3" opacity="0.15" stroke="#0071e3" stroke-width="1.2" opacity="0.3"/>
+        <rect x="37" y="8" width="28" height="44" rx="3" fill="#86868b" opacity="0.12" stroke="#86868b" stroke-width="1.2"/>
+        <line x1="33" y1="8" x2="37" y2="8" stroke="#d2d2d7" stroke-width="2"/>
+        <line x1="33" y1="52" x2="37" y2="52" stroke="#d2d2d7" stroke-width="2"/>
+        <!-- page lines -->
+        <line x1="11" y1="18" x2="27" y2="18" stroke="#0071e3" stroke-width="1" opacity="0.3"/>
+        <line x1="11" y1="24" x2="27" y2="24" stroke="#0071e3" stroke-width="1" opacity="0.3"/>
+        <line x1="11" y1="30" x2="22" y2="30" stroke="#0071e3" stroke-width="1" opacity="0.3"/>
+        <line x1="43" y1="18" x2="59" y2="18" stroke="#86868b" stroke-width="1" opacity="0.3"/>
+        <line x1="43" y1="24" x2="59" y2="24" stroke="#86868b" stroke-width="1" opacity="0.3"/>
+        <line x1="43" y1="30" x2="54" y2="30" stroke="#86868b" stroke-width="1" opacity="0.3"/>
+      </svg>
+    </div>
+    <div class="section-inner">
+      <p class="section-label reveal">Education</p>
+      <h2 class="section-title reveal">My <strong>academic path.</strong></h2>
+      <div class="education-list">
+        <div class="edu-item reveal">
+          <div class="edu-dot"></div>
+          <div>
+            <div class="edu-degree">B.Tech in Computer Science Engineering</div>
+            <div class="edu-school">GH Raisoni College of Engineering, Nagpur</div>
+            <div class="edu-meta">
+              <span class="edu-badge">Graduating 2027</span>
+              <span class="edu-badge">CGPA: 8.16</span>
+              <span class="edu-badge">Nagpur, Maharashtra</span>
+            </div>
+          </div>
+        </div>
+        <div class="edu-item reveal">
+          <div class="edu-dot" style="background:#86868b;"></div>
+          <div>
+            <div class="edu-degree">HSC — Maharashtra Board</div>
+            <div class="edu-school">Taywade College, Nagpur</div>
+            <div class="edu-meta">
+              <span class="edu-badge">2022</span>
+              <span class="edu-badge">83%</span>
+            </div>
+          </div>
+        </div>
+        <div class="edu-item reveal">
+          <div class="edu-dot" style="background:#d2d2d7;"></div>
+          <div>
+            <div class="edu-degree">SSC — CBSE Board</div>
+            <div class="edu-school">LMB Public School, Bramhapuri</div>
+            <div class="edu-meta">
+              <span class="edu-badge">2020</span>
+              <span class="edu-badge">65%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section style="background:var(--off-white);" id="internship">
+    <div class="section-inner">
+      <p class="section-label reveal">Experience</p>
+      <h2 class="section-title reveal">Where I've <strong>contributed.</strong></h2>
+      <div class="intern-card reveal">
+        <div>
+          <div class="intern-org">Greenleaders Foundation</div>
+          <div class="intern-role">Social Impact Intern</div>
+          <ul class="intern-points">
+            <li>Participated in donation drives, cleanliness campaigns, and tree plantation activities across Nagpur.</li>
+            <li>Helped organize events for children and festival celebrations in the community.</li>
+            <li>Developed teamwork, communication, and leadership skills through sustained volunteer work.</li>
+          </ul>
+        </div>
+        <div class="intern-duration">
+          <div class="intern-dur-num">4</div>
+          <div class="intern-dur-label">Months<br>Nagpur, MH</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section class="certs" id="certifications">
+    <div class="section-inner">
+      <p class="section-label reveal">Certifications</p>
+      <h2 class="section-title reveal">Verified <strong>credentials.</strong></h2>
+      <div class="certs-row">
+        <div class="cert-pill reveal">
+          <span class="cert-icon">☁️</span>
+          <div>
+            <div class="cert-name">AWS Training &amp; Certification</div>
+            <div class="cert-date">July 2025</div>
+          </div>
+        </div>
+        <div class="cert-pill reveal">
+          <span class="cert-icon">🌿</span>
+          <div>
+            <div class="cert-name">Green Leader's Foundation</div>
+            <div class="cert-date">Aug 2025 – Nov 2025</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact" style="position:relative; overflow:hidden;">
+    <!-- floating rocket doodle -->
+    <div class="doodle" style="top:30px;right:6%;animation-delay:0.5s;">
+      <svg width="60" height="90" viewBox="0 0 60 90" fill="none" style="animation:floatC 5s ease-in-out infinite;">
+        <!-- body -->
+        <ellipse cx="30" cy="38" rx="14" ry="26" fill="white" opacity="0.12"/>
+        <!-- nose -->
+        <polygon points="30,4 16,28 44,28" fill="white" opacity="0.18"/>
+        <!-- window -->
+        <circle cx="30" cy="36" r="7" fill="white" opacity="0.15" stroke="white" stroke-width="1.5" opacity="0.3"/>
+        <!-- fins -->
+        <polygon points="16,54 6,72 20,64" fill="white" opacity="0.1"/>
+        <polygon points="44,54 54,72 40,64" fill="white" opacity="0.1"/>
+        <!-- flames -->
+        <ellipse cx="24" cy="72" rx="4" ry="8" fill="#ffbd2e" opacity="0.6"/>
+        <ellipse cx="30" cy="76" rx="5" ry="10" fill="#ff5f57" opacity="0.5"/>
+        <ellipse cx="36" cy="72" rx="4" ry="8" fill="#ffbd2e" opacity="0.6"/>
+      </svg>
+    </div>
+    <!-- floating star cluster -->
+    <div class="doodle" style="top:20px;left:5%;animation-delay:0.8s;">
+      <svg width="80" height="60" viewBox="0 0 80 60" fill="none" style="animation:floatA 7s ease-in-out infinite;">
+        <circle cx="10" cy="10" r="1.5" fill="white" opacity="0.3"/>
+        <circle cx="30" cy="5" r="2.5" fill="white" opacity="0.25"/>
+        <circle cx="55" cy="15" r="1.5" fill="white" opacity="0.2"/>
+        <circle cx="70" cy="8" r="2" fill="white" opacity="0.3"/>
+        <circle cx="20" cy="35" r="1.5" fill="white" opacity="0.15"/>
+        <circle cx="45" cy="40" r="2.5" fill="white" opacity="0.2"/>
+        <circle cx="65" cy="50" r="1.5" fill="white" opacity="0.25"/>
+        <circle cx="8" cy="55" r="2" fill="white" opacity="0.15"/>
+      </svg>
+    </div>
+    <div class="section-inner">
+      <p class="section-label">Get in Touch</p>
+      <h2 class="section-title">Let's <strong>connect.</strong></h2>
+      <p class="contact-subtitle">Open to opportunities, collaborations, or just a good tech conversation.</p>
+      <div class="contact-links">
+        <a class="contact-link primary" href="mailto:giripunje36bhu1@gmail.com">✉️ &nbsp;Email Me</a>
+        <a class="contact-link ghost" href="https://github.com/Bhuwangithub" target="_blank" rel="noopener">GitHub</a>
+        <a class="contact-link ghost" href="https://www.linkedin.com/in/bhuwan-giripunje" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <p style="font-size:14px;color:rgba(255,255,255,0.3);">📍 Nagpur, Maharashtra, India &nbsp;·&nbsp; +91 70303 84658</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Bhuwan Giripunje &nbsp;·&nbsp; Computer Science Engineer &nbsp;·&nbsp; Nagpur, India</p>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          // Stagger siblings
+          const siblings = [...e.target.parentElement.querySelectorAll('.reveal')];
+          const idx = siblings.indexOf(e.target);
+          setTimeout(() => e.target.classList.add('visible'), idx * 80);
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealEls.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
